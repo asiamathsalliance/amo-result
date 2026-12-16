@@ -696,7 +696,8 @@ main {
     flex-wrap: wrap;
 }
 
-#button1 {
+#button1,
+#buttonPrelim {
     min-height: 48px;
     border-radius: var(--radius-sm);
     border: none;
@@ -709,7 +710,8 @@ main {
     letter-spacing: 0.6px;
 }
 
-#button1:hover {
+#button1:hover,
+#buttonPrelim:hover {
     background: var(--color-primary-hover);
     transform: translateY(-1px);
 }
@@ -1948,6 +1950,7 @@ textarea::placeholder {
     }
 
     #button1,
+    #buttonPrelim,
     #button2,
     .home-button {
         width: 100%;

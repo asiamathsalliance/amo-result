@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     let tempFirstName, tempLastName, tempFullName, tempEmail, tempDob, tempCategory, tempResult, tempCertificates, tempMedal, tempCountry, tempYear;
+    let lookupRound = "finals";
     function resetTempVariables() {
         tempFirstName = null;
         tempLastName = null;
@@ -31,7 +32,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const loadingOverlay2 = document.getElementById('loadingOverlay2');
 
 
-    const viewResult = document.getElementById('button1'); // View Result
+    const viewResult = document.getElementById('button1'); // Finals result lookup
+    const viewPrelim = document.getElementById('buttonPrelim'); // Preliminary result lookup
     const downloadCert = document.getElementById('button2'); // download cert.
 
     const downloadContainer = document.getElementById('downloadContainer');
@@ -79,10 +81,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     const headerMessage = document.getElementById('headerMessage');
+    function openLookup(round, title) {
+        lookupRound = round;
+        if (headerMessage) headerMessage.textContent = title;
+        if (emailBox) emailBox.style.display = 'flex';
+    }
     if (viewResult) {
         viewResult.addEventListener('click', function() {
-            if (headerMessage) headerMessage.textContent = "Check Your Result!";
-            if (emailBox) emailBox.style.display = 'flex';
+            openLookup("finals", "Check Your Result!");
+        });
+    }
+    if (viewPrelim) {
+        viewPrelim.addEventListener('click', function() {
+            openLookup("preliminary", "Check Your Preliminary Result!");
         });
     }
 
@@ -104,6 +115,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (downloadCert) {
         downloadCert.addEventListener('click', function() {
+            lookupRound = "finals";
             if (headerMessage) headerMessage.textContent = "Download Your Certificate!";
             if (emailBox) emailBox.style.display = 'flex';
         });
@@ -172,7 +184,62 @@ document.addEventListener('DOMContentLoaded', function() {
         return Array.from(new Set(links));
     }
 
+    const PRELIM_CATEGORY = {
+        "AMO Normal Kidbee": "NK",
+        "AMO Open Kidbee": "OK",
+        "AMO Normal Senior": "NS",
+        "AMO Open Senior": "OS"
+    };
+    const PRELIM_MEDAL = { G: "Gold", S: "Silver", B: "Bronze", P: "Participation" };
+
+    function nameTokens(value) {
+        return String(value || "").toLowerCase().replace(/[.,()\-]/g, " ").split(/\s+/).filter(Boolean);
+    }
+
+    function findPreliminaryStudent(firstName, lastName, category, country, year) {
+        if (Number(year) !== 2026) return null;
+        const code = PRELIM_CATEGORY[category];
+        const typed = nameTokens(firstName + " " + lastName);
+        if (!code || !typed.length) return null;
+        const rows = (window.FINALS_2026_DATA || []).filter(function (row) {
+            if (row[0] !== code || row[6] !== country) return false;
+            const stored = nameTokens(row[3]);
+            return typed.every(function (token) { return stored.indexOf(token) !== -1; });
+        });
+        if (!rows.length) return null;
+        rows.sort(function (a, b) { return Number(b[7]) - Number(a[7]); });
+        const row = rows[0];
+        return {
+            fullName: row[3],
+            category: category,
+            country: country,
+            year: 2026,
+            result: row[7],
+            medal: PRELIM_MEDAL[row[1]] || "",
+            certificates: []
+        };
+    }
+
     async function updateStudentInfo(firstName, lastName, dob, email, category, country, year) {
+        if (lookupRound === "preliminary") {
+            const student = findPreliminaryStudent(firstName, lastName, category, country, year);
+            if (!student) {
+                resetTempVariables();
+                return null;
+            }
+            tempFirstName = firstName;
+            tempLastName = lastName;
+            tempFullName = student.fullName;
+            tempEmail = email;
+            tempDob = dob;
+            tempCategory = student.category;
+            tempResult = student.result;
+            tempCertificates = [];
+            tempMedal = student.medal;
+            tempCountry = student.country;
+            tempYear = student.year;
+            return;
+        }
         const data = {
             firstName: firstName,
             lastName: lastName,
@@ -578,6 +645,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
         messageText.textContent = 'Category: ' + tempCategory + (tempYear ? ' · ' + tempYear : '');
         const certLink = document.getElementById('openCertLink');
+        const certWrap = document.getElementById('downloadLink');
+        if (certWrap) certWrap.style.display = tempCertificates.length ? '' : 'none';
         if (certLink) {
             certLink.textContent = tempCertificates.length > 1
                 ? 'Download your certificates!'
