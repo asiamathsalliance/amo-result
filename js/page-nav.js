@@ -31,6 +31,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     if (navOverlay) navOverlay.addEventListener('click', closeMobileNav);
     if (navClose) navClose.addEventListener('click', closeMobileNav);
+    if (siteNav) {
+        siteNav.addEventListener('click', function (event) {
+            if (event.target.closest('a')) closeMobileNav();
+        });
+    }
 
     if (topBar) {
         var updateTopBarState = function () {

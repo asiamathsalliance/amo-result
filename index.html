@@ -32,8 +32,19 @@
             <button id="navClose" class="nav-close" aria-label="Close menu">&times;</button>
             <a href="#homeSection" class="nav-item active" data-target="homeSection">Home</a>
             <a href="#aboutSection" class="nav-item" data-target="aboutSection">About</a>
-            <a href="#amcSection" class="nav-item" data-target="amcSection">AMO 2025</a>
-            <a href="amo-2026/" class="nav-item nav-item--link">AMO 2026</a>
+            <div class="nav-dropdown">
+                <a href="#preliminarySection" class="nav-item" data-target="preliminarySection" aria-haspopup="true">AMO Preliminary <span class="nav-caret" aria-hidden="true"></span></a>
+                <div class="nav-submenu">
+                    <a href="#preliminarySection" class="nav-sublink" data-target="preliminarySection">2025</a>
+                    <a href="amo-2026/" class="nav-sublink">2026</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="#finalsSection" class="nav-item" data-target="finalsSection" aria-haspopup="true">AMO Finals <span class="nav-caret" aria-hidden="true"></span></a>
+                <div class="nav-submenu">
+                    <a href="#finalsSection" class="nav-sublink" data-target="finalsSection">2026</a>
+                </div>
+            </div>
             <a href="#multiplicationSection" class="nav-item" data-target="multiplicationSection">Multiplication Game</a>
             <a href="leaderboard/" class="nav-item nav-item--link">Leaderboard</a>
             </nav>
@@ -74,8 +85,8 @@
                     The Asia Mathematics Olympiad (AMO) is an international competition that aims to allow students to reveal and embrace their talent in Mathematics. More than 180,000 students from countries such as Japan, China, Hong Kong and Korea have participated in this competition since 1991.
                 </p>
                 <div class="home-actions">
-                    <button type="button" class="home-button">AMO 2025</button>
-                    <a href="amo-2026/" class="home-button">AMO 2026</a>
+                    <button type="button" class="home-button" data-target="preliminarySection">AMO Preliminary</button>
+                    <button type="button" class="home-button" data-target="finalsSection">AMO Finals</button>
                 </div>
             </div>
         </section>
@@ -98,18 +109,18 @@
             </div>
         </section>
 
-        <!-- AMO PRELIMINARY -->
-        <section id="amcSection" class="section-block reveal-section">
+        <!-- AMO PRELIMINARY: published medal lists. Not the individual Finals lookup. -->
+        <section id="preliminarySection" class="section-block reveal-section">
             <div class="amc-content">
                 <div class="amc-text">
                     <div class="text-block">
-                        <span class="section-chip">Competition Results</span>
-                        <h1>AMO 2025 Preliminary Round</h1>
+                        <span class="section-chip">Preliminary Round</span>
+                        <h1>AMO Preliminary</h1>
                         <p class="amc-description">
-                            Congratulations to all participants of the AMO 2025 Preliminary Round! Your achievement reflects your dedication and strong mathematical ability. Gold and Silver Award recipients will be invited to the Asia Mathematics Olympiad Finals 2025, held in Japan from 6–8 December 2025.
+                            The Preliminary Round is the first stage of the Asia Mathematics Olympics. Contestants compete across Normal Kidbee, Open Kidbee, Normal Senior, and Open Senior. Gold and Silver medalists, together with selected Bronze medalists, advance to the Finals.
                         </p>
                         <p class="amc-dates">
-                            Please see below to view your results in the AMO 2025 Preliminary Round!
+                            Published medal lists and score cutoffs are organised by edition. Individual results and certificates are looked up in the Finals section.
                         </p>
                     </div>
                     <div class="image-block">
@@ -118,45 +129,31 @@
                 </div>
 
                 <div class="button-container">
-                    <button type="button" id="button1">View Result</button>
-                    <button type="button" id="button2">Download Certificate</button>
+                    <a href="#preliminarySection" class="btn-outline" data-target="preliminarySection">2025</a>
+                    <a href="amo-2026/" class="btn-primary">2026</a>
                 </div>
             </div>
         </section>
 
-        <!-- AMO FINALS -->
+        <!-- AMO FINALS: personal lookup against the Finals database. -->
         <section id="finalsSection" class="section-block reveal-section">
-            <div class="amc-content">
+            <div class="amc-content finals-lookup">
                 <div class="amc-text">
                     <div class="text-block">
-                        <span class="section-chip">2026 Preliminary</span>
-                        <h1>AMO Preliminary Results</h1>
+                        <span class="section-chip">Finals</span>
+                        <h1>AMO Finals</h1>
                         <p class="amc-description">
-                            Results from the AMO 2026 Preliminary Round. 759 contestants from 10 countries competed across the Normal Kidbee, Open Kidbee, Normal Senior and Open Senior categories. Gold and Silver medalists, together with selected Bronze medalists, advance to the Finals.
+                            Look up an individual Finals result and download every certificate issued for that result. Award winners can receive a participation certificate and an award certificate.
                         </p>
                         <p class="amc-dates">
-                            View the full list of medalists by category, along with the score cutoffs for each award.
+                            Use the name, country, and category from the Finals registration. Choose the edition in the form so an earlier result is not returned for a later one.
                         </p>
-                    </div>
-                    <div class="image-block">
-                        <div class="finals-stats-card" aria-label="AMO 2026 Preliminary Results summary">
-                            <div class="finals-stats-row">
-                                <div class="finals-stat finals-stat--gold"><span class="finals-stat-num">76</span><span class="finals-stat-label">Gold</span></div>
-                                <div class="finals-stat finals-stat--silver"><span class="finals-stat-num">76</span><span class="finals-stat-label">Silver</span></div>
-                                <div class="finals-stat finals-stat--bronze"><span class="finals-stat-num">73</span><span class="finals-stat-label">Bronze</span></div>
-                            </div>
-                            <div class="finals-stats-foot">
-                                <span><strong>194</strong> finalists</span>
-                                <span><strong>10</strong> countries</span>
-                                <span><strong>4</strong> categories</span>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
                 <div class="button-container">
-                    <a href="amo-2026/#medalists" class="btn-primary">View Medalists</a>
-                    <a href="amo-2026/#cutoffs" class="btn-outline">Score Cutoffs</a>
+                    <button type="button" id="button1">View Result</button>
+                    <button type="button" id="button2">Download Certificate</button>
                 </div>
             </div>
         </section>
@@ -210,8 +207,9 @@
                     <ul class="footer-list">
                         <li><a href="#homeSection" class="footer-item footer-link-btn" data-target="homeSection">Home</a></li>
                         <li><a href="#aboutSection" class="footer-item footer-link-btn" data-target="aboutSection">About</a></li>
-                        <li><a href="#amcSection" class="footer-item footer-link-btn" data-target="amcSection">AMO 2025</a></li>
-                        <li><a class="footer-item" href="amo-2026/">AMO 2026</a></li>
+                        <li><a href="#preliminarySection" class="footer-item footer-link-btn" data-target="preliminarySection">AMO Preliminary 2025</a></li>
+                        <li><a class="footer-item" href="amo-2026/">AMO Preliminary 2026</a></li>
+                        <li><a href="#finalsSection" class="footer-item footer-link-btn" data-target="finalsSection">AMO Finals 2026</a></li>
                         <li><a href="#multiplicationSection" class="footer-item footer-link-btn" data-target="multiplicationSection">Multiplication Game</a></li>
                         <li><a class="footer-item" href="leaderboard/">Leaderboard</a></li>
                         <li><button type="button" class="footer-item footer-link-btn contact-nav">Contact Us</button></li>
@@ -319,6 +317,14 @@
                 </select>
             </div>
 
+            <div class="input-group">
+                <label for="yearSelect">Year:</label>
+                <select id="yearSelect" required>
+                    <option value="2026" selected>2026</option>
+                    <option value="2025">2025</option>
+                </select>
+            </div>
+
             <div class="modal-buttons">
                 <button type="button" id="submitEmail">Submit</button>
                 <button type="button" id="closeBox">Cancel</button>
@@ -330,14 +336,14 @@
     <div id="resultBox" class="modal" style="display:none;">
         <div class="modal-content result-modal-content">
             <span class="close-result">&times;</span>
-            <h2 id="resultHeader">Result</h2>
-            <div id="resultMessage"></div>
-            <div class="score-section">
+            <div class="result-top">
+                <h2 id="resultHeader">Result</h2>
+                <div id="resultMessage"></div>
                 <p id="resultText"></p>
-                <div class="resultInfo">
-                    <h2 id="resultName"></h2>
-                    <h2 id="resultCongratulation"></h2>
-                </div>
+            </div>
+            <div class="result-middle">
+                <h2 id="resultName"></h2>
+                <h2 id="resultCongratulation"></h2>
             </div>
             <p id="downloadLink">
                 <a href="javascript:void(0)" id="openCertLink">Download your certificate!</a>

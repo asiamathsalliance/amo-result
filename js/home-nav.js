@@ -2,7 +2,7 @@
  * Home page scroll navigation — loads early so nav works even if main.js errors later.
  */
 document.addEventListener('DOMContentLoaded', function () {
-    var navItems = document.querySelectorAll('.nav-item[data-target], .footer-link-btn[data-target]');
+    var navItems = document.querySelectorAll('.nav-item[data-target], .nav-sublink[data-target], .footer-link-btn[data-target], .home-button[data-target], #preliminarySection .button-container a[data-target]');
     if (!navItems.length) return;
 
     var topBar = document.querySelector('.top-bar');
@@ -84,13 +84,6 @@ document.addEventListener('DOMContentLoaded', function () {
             closeMobileNav();
         });
     });
-
-    var homeButton = document.querySelector('.home-button:not(.home-button--sprint)');
-    if (homeButton) {
-        homeButton.addEventListener('click', function () {
-            scrollToSection(document.getElementById('amcSection'));
-        });
-    }
 
     function scrollToHash(hashId, delayMs) {
         var hashSection = document.getElementById(hashId);

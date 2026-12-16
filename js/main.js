@@ -6,7 +6,14 @@ document.addEventListener('DOMContentLoaded', function() {
         "AMC 12B": 1188.5
     };
 
-    let tempFirstName, tempLastName, tempFullName, tempEmail, tempDob, tempCategory, tempResult, tempCertificate, tempMedal, tempCountry;
+    const AMO_CATEGORIES = {
+        "AMO Normal Kidbee": true,
+        "AMO Normal Senior": true,
+        "AMO Open Kidbee": true,
+        "AMO Open Senior": true
+    };
+
+    let tempFirstName, tempLastName, tempFullName, tempEmail, tempDob, tempCategory, tempResult, tempCertificates, tempMedal, tempCountry, tempYear;
     function resetTempVariables() {
         tempFirstName = null;
         tempLastName = null;
@@ -15,9 +22,10 @@ document.addEventListener('DOMContentLoaded', function() {
         tempDob = null;
         tempCategory = null;
         tempResult = null;
-        tempCertificate = null;
+        tempCertificates = [];
         tempMedal = null;
         tempCountry = null;
+        tempYear = null;
     }
 
     const loadingOverlay2 = document.getElementById('loadingOverlay2');
@@ -85,6 +93,8 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById("categorySelect").style.color = "#999";
         document.getElementById("countrySelect").selectedIndex = 0;
         document.getElementById("countrySelect").style.color = "#999";
+        const yearSelect = document.getElementById("yearSelect");
+        if (yearSelect) yearSelect.value = "2026";
     }
     if (closeBox) closeBox.addEventListener('click', closeEmailModal);
     const closeEmailModalBtn = document.getElementById('closeEmailModal');
@@ -147,8 +157,29 @@ document.addEventListener('DOMContentLoaded', function() {
     keepBackendAwake();
 
     // FETCH STUDENT INFO FROM BACKEND RENDER
-    async function updateStudentInfo(firstName, lastName, dob, email, category, country) {
-        const data = { firstName, lastName, dob, email, category, country };
+    function selectedYear() {
+        const yearSelect = document.getElementById('yearSelect');
+        const value = yearSelect ? String(yearSelect.value) : '';
+        return value === '2025' || value === '2026' ? Number(value) : null;
+    }
+
+    function certificateList(student) {
+        const links = Array.isArray(student && student.certificates)
+            ? student.certificates.filter(function (link) {
+                return typeof link === 'string' && link.trim();
+            })
+            : [];
+        return Array.from(new Set(links));
+    }
+
+    async function updateStudentInfo(firstName, lastName, dob, email, category, country, year) {
+        const data = {
+            firstName: firstName,
+            lastName: lastName,
+            country: country,
+            category: category,
+            year: year
+        };
         try {
             const response = await fetchWithTimeout(
                 "https://competition-backend-1-zd68.onrender.com/check-amo-result",
@@ -161,18 +192,19 @@ document.addEventListener('DOMContentLoaded', function() {
             );
             const result = await response.json();
 
-            if (result.success) {
+            if (result.success && result.student) {
                 const student = result.student;
                 tempFirstName    = student.firstName;
                 tempLastName     = student.lastName;
                 tempFullName     = student.fullName;
-                tempEmail        = student.email;
-                tempDob          = student.dob;
+                tempEmail        = student.email || email;
+                tempDob          = student.dob || dob;
                 tempCategory     = student.category;
                 tempResult       = student.result;
-                tempCertificate  = student.certificate;
+                tempCertificates = certificateList(student);
                 tempMedal        = student.medal;
                 tempCountry      = student.country;
+                tempYear         = student.year || year;
             } else {
                 resetTempVariables();
                 return null;
@@ -255,13 +287,28 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
                 return;
             }
-            if(!selectedCategory) {
+            if(!selectedCategory || !AMO_CATEGORIES[selectedCategory]) {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
                     loadingOverlay2.style.display = 'none';
                     errorBox.style.display = 'flex';
                     errorText.textContent = "Please select a listed category.";
+                }, 2000);
+                closeErrorBox.addEventListener('click', function() {
+                    errorBox.style.display = 'none';
+                    resetSpinner();
+                });
+                return;
+            }
+            const year = selectedYear();
+            if (!year) {
+                showSpinner();
+                setTimeout(() => {
+                    hideSpinnerKeepBackground();
+                    loadingOverlay2.style.display = 'none';
+                    errorBox.style.display = 'flex';
+                    errorText.textContent = "Please select a year.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
                     errorBox.style.display = 'none';
@@ -277,7 +324,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     resetSpinner();
                     showSpinner();
 
-                    await updateStudentInfo(firstName, lastName, dob, email, selectedCategory, selectedCountry);
+                    await updateStudentInfo(firstName, lastName, dob, email, selectedCategory, selectedCountry, year);
 
                     if(errorText.textContent === "Server not responding. Please try again.") {
                         showSpinner();
@@ -394,13 +441,28 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
                 return;
             }
-            if(!selectedCategory) {
+            if(!selectedCategory || !AMO_CATEGORIES[selectedCategory]) {
                 showSpinner();
                 setTimeout(() => {
                     hideSpinnerKeepBackground();
                     loadingOverlay2.style.display = 'none';
                     errorBox.style.display = 'flex';
                     errorText.textContent = "Please select a listed category.";
+                }, 2000);
+                closeErrorBox.addEventListener('click', function() {
+                    errorBox.style.display = 'none';
+                    resetSpinner();
+                });
+                return;
+            }
+            const year = selectedYear();
+            if (!year) {
+                showSpinner();
+                setTimeout(() => {
+                    hideSpinnerKeepBackground();
+                    loadingOverlay2.style.display = 'none';
+                    errorBox.style.display = 'flex';
+                    errorText.textContent = "Please select a year.";
                 }, 2000);
                 closeErrorBox.addEventListener('click', function() {
                     errorBox.style.display = 'none';
@@ -415,7 +477,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     resetSpinner();
                     showSpinner();
 
-                    await updateStudentInfo(firstName, lastName, dob, email, selectedCategory, selectedCountry);
+                    await updateStudentInfo(firstName, lastName, dob, email, selectedCategory, selectedCountry, year);
 
                     if(errorText.textContent === "Server not responding. Please try again.") {
                         showSpinner();
@@ -429,7 +491,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             errorBox.style.display = 'none';
                             loadingOverlay2.classList.remove('active');
                         });
-                    } else if (tempCertificate === "" || tempCategory === null) {
+                    } else if (!tempCertificates.length || tempCategory === null) {
                         showSpinner();
                         setTimeout(() => {
                             hideSpinnerKeepBackground();
@@ -493,15 +555,34 @@ document.addEventListener('DOMContentLoaded', function() {
         } else if (tempMedal === 'Bronze') {
             congratulationMessage.textContent = 'Congratulation for achieving BRONZE!';
 
+        } else if (tempMedal === 'Honorable Mention') {
+            congratulationMessage.textContent = 'Congratulation for achieving HONORABLE MENTION!';
+
+        } else if (tempMedal === 'Participation') {
+            congratulationMessage.textContent = 'Thank you for participating in the AMO Finals.';
+
+        } else if (tempMedal) {
+            congratulationMessage.textContent = 'Congratulation for achieving ' + String(tempMedal).toUpperCase() + '!';
+
         } else {
-            congratulationMessage.textContent = 'Thank you for participating in the AMO Preliminary Round.';
+            congratulationMessage.textContent = 'Thank you for participating in the AMO Finals.';
         }
 
-        scoreText.textContent = tempResult + ' / 100';
+        if (tempResult === null || tempResult === undefined || tempResult === '') {
+            scoreText.textContent = '';
+        } else {
+            scoreText.textContent = tempResult + ' / 100';
+        }
 
         name.textContent = capitalize(tempFullName);
 
-        messageText.textContent = 'Category: ' + tempCategory;
+        messageText.textContent = 'Category: ' + tempCategory + (tempYear ? ' · ' + tempYear : '');
+        const certLink = document.getElementById('openCertLink');
+        if (certLink) {
+            certLink.textContent = tempCertificates.length > 1
+                ? 'Download your certificates!'
+                : 'Download your certificate!';
+        }
         modal.style.display = 'flex';
 
         setTimeout(function () {
@@ -624,12 +705,20 @@ document.addEventListener('DOMContentLoaded', function() {
                 progress = 100;
                 clearInterval(interval);
 
-                // Trigger download
-                const directLink = getDirectDriveLink(tempCertificate);
-                const link = document.createElement('a');
-                link.href = directLink;
-                link.download = 'Certificate.pdf';
-                link.click();
+                tempCertificates.forEach(function (url, index) {
+                    window.setTimeout(function () {
+                        const link = document.createElement('a');
+                        link.href = getDirectDriveLink(url);
+                        link.target = '_blank';
+                        link.rel = 'noopener';
+                        link.download = tempCertificates.length > 1
+                            ? 'Certificate-' + (index + 1) + '.pdf'
+                            : 'Certificate.pdf';
+                        document.body.appendChild(link);
+                        link.click();
+                        link.remove();
+                    }, index * 400);
+                });
 
                 setTimeout(() => {
                     downloadOverlay.style.display = "none";

@@ -242,6 +242,76 @@ button {
     text-decoration: none;
 }
 
+.nav-item {
+    white-space: nowrap;
+}
+
+.nav-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-dropdown::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+}
+
+.nav-caret {
+    width: 0;
+    height: 0;
+    margin-left: 6px;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid currentColor;
+}
+
+.nav-submenu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 108px;
+    padding: 6px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--color-primary) 12%, transparent);
+    z-index: 5;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nav-dropdown:hover .nav-submenu,
+.nav-dropdown:focus-within .nav-submenu {
+    display: flex;
+}
+
+.nav-sublink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.4px;
+    text-decoration: none;
+}
+
+.nav-sublink:hover,
+.nav-sublink.is-current {
+    background: color-mix(in srgb, var(--color-secondary) 18%, transparent);
+    color: var(--color-primary);
+}
+
 .nav-contact {
     border: none;
     border-radius: var(--radius-sm);
@@ -462,22 +532,31 @@ main {
     transform: translateY(-1px);
 }
 
-/* ── AMO Preliminary ── */
-#amcSection {
+/* ── AMO Preliminary (published lists) ── */
+#preliminarySection {
     background: var(--color-bg);
 }
 
-/* ── AMO 2026 (home subsection; full page lives at /amo-2026/) ── */
-#finalsSection {
-    background: var(--color-surface);
-}
-
-#finalsSection .button-container a {
+#preliminarySection .button-container a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+/* ── AMO Finals (individual result lookup) ── */
+#finalsSection {
+    background: var(--color-surface);
+}
+
+.finals-lookup .amc-text {
+    justify-content: center;
+}
+
+.finals-lookup .text-block {
+    flex: 1 1 auto;
+    max-width: 680px;
 }
 
 .finals-stats-card {
@@ -996,12 +1075,14 @@ select {
 
 #categorySelect,
 #countrySelect,
+#yearSelect,
 #dobInput {
     color: var(--color-text-muted);
 }
 
 #categorySelect:valid,
 #countrySelect:valid,
+#yearSelect:valid,
 #dobInput:valid {
     color: var(--color-text-primary);
 }
@@ -1025,28 +1106,48 @@ textarea::placeholder {
 .result-modal-content {
     width: min(500px, 92vw);
     max-width: 500px;
-    padding: clamp(56px, 6.5vw, 72px) clamp(48px, 6vw, 64px) clamp(52px, 5.5vw, 60px);
+    padding: clamp(36px, 4vw, 44px) clamp(40px, 5vw, 52px) clamp(28px, 3.5vw, 36px);
 }
 
 .result-modal-content {
     text-align: center;
-    min-height: min(54dvh, 520px);
+    min-height: min(46dvh, 440px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.result-top,
+.result-middle,
+#downloadLink {
+    width: 100%;
+}
+
+.result-middle {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 
+#downloadLink {
+    margin: 0;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
 #resultHeader {
     font-size: 1.6rem;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
 #resultMessage {
     font-size: 1.1rem;
     font-weight: 500;
-    margin-top: 8px;
-    margin-bottom: clamp(20px, 3.5vw, 32px);
+    margin-top: 4px;
+    margin-bottom: 12px;
     color: var(--color-text-secondary) !important;
 }
 
@@ -1055,23 +1156,23 @@ textarea::placeholder {
     font-size: clamp(2.5rem, 8vw, 4rem);
     font-weight: 700;
     color: var(--color-secondary) !important;
-    margin: 4px 0 18px;
+    margin: 0 0 8px;
     letter-spacing: 1px;
 }
 
 #resultName {
     font-family: var(--font-heading) !important;
-    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    font-size: clamp(1.45rem, 4.8vw, 2.05rem);
     font-weight: 700;
     color: var(--color-primary) !important;
-    margin: 12px 0 8px;
+    margin: 0 0 4px;
 }
 
 #resultCongratulation {
     font-size: 1.1rem;
     font-weight: 500;
     color: var(--color-secondary) !important;
-    margin: 0 0 12px;
+    margin: 0;
 }
 
 #downloadLink a {
@@ -1085,16 +1186,6 @@ textarea::placeholder {
     color: var(--color-secondary);
 }
 
-.score-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    gap: 8px;
-}
-
-#resultBox .score-section,
 #resultBox #resultText {
     text-align: center;
     margin-left: auto;
@@ -1770,6 +1861,34 @@ textarea::placeholder {
         justify-content: center;
         min-height: 52px;
         font-size: 0.9rem;
+    }
+
+    .nav-dropdown {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+    }
+
+    .nav-dropdown::after {
+        display: none;
+    }
+
+    .nav-submenu {
+        position: static;
+        transform: none;
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        padding: 0 0 8px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        align-items: center;
+    }
+
+    .nav-caret {
+        display: none;
     }
 
     .top-bar {
