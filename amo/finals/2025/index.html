@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>AMO Finals Results 2025 — Asia Math Alliance</title>
+    <meta name="description" content="AMO 2025 Finals results by category and award.">
+    <link rel="stylesheet" href="../../../css/styles.css">
+    <link rel="stylesheet" href="../../../css/finals.css">
+    <link rel="icon" type="image/png" sizes="48x48" href="../../../logo.png?v=2">
+    <link rel="apple-touch-icon" href="../../../logo.png?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-start">
+            <a href="../../../index.html">
+                <img src="../../../logo.png" alt="Asia Math Alliance" class="top-logo">
+            </a>
+            <nav id="siteNav" class="top-texts">
+            <button id="navClose" class="nav-close" aria-label="Close menu">&times;</button>
+            <a href="../../../index.html" class="nav-item nav-item--link">Home</a>
+            <a href="../../../index.html#aboutSection" class="nav-item nav-item--link">About</a>
+            <div class="nav-dropdown">
+                <a href="../../../index.html#preliminarySection" class="nav-item nav-item--link" aria-haspopup="true">AMO Preliminary <span class="nav-caret" aria-hidden="true"></span></a>
+                <div class="nav-submenu">
+                    <a href="../../../index.html#preliminarySection" class="nav-sublink">2025</a>
+                    <a href="../../../amo/preliminary/2026/" class="nav-sublink">2026</a>
+                </div>
+            </div>
+            <div class="nav-dropdown">
+                <a href="../../../index.html#finalsSection" class="nav-item nav-item--link" aria-haspopup="true">AMO Finals <span class="nav-caret" aria-hidden="true"></span></a>
+                <div class="nav-submenu">
+                    <a href="../../../amo/finals/2025/" class="nav-sublink">2025</a>
+                    <a href="../../../amo/finals/2026/" class="nav-sublink">2026</a>
+                </div>
+            </div>
+            <a href="../../../index.html#multiplicationSection" class="nav-item nav-item--link">Multiplication Game</a>
+            <a href="../../../leaderboard/" class="nav-item nav-item--link">Leaderboard</a>
+            </nav>
+        </div>
+        <div class="top-bar-right">
+            <div class="top-bar-actions">
+                <button type="button" class="nav-contact contact-nav">Contact Us</button>
+            </div>
+            <button id="navToggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+    <div id="navOverlay" class="nav-overlay"></div>
+    <main class="finals-page">
+
+        <section class="section-block finals-hero">
+            <div class="finals-wrap finals-hero-inner">
+                <span class="section-chip">2025 Finals</span>
+                <h1>AMO Finals Results</h1>
+                <div class="finals-hero-divider"></div>
+                <p class="finals-hero-sub">Official Finals awards for the 2025 edition. Scores are shown when recorded on the certificate database.</p>
+                <div class="finals-stats" data-amo-stats>
+                    <div class="finals-stat g"><span class="finals-num" data-stat="G">0</span><span class="finals-stat-label">Gold</span></div>
+                    <div class="finals-stat s"><span class="finals-num" data-stat="S">0</span><span class="finals-stat-label">Silver</span></div>
+                    <div class="finals-stat b"><span class="finals-num" data-stat="B">0</span><span class="finals-stat-label">Bronze</span></div>
+                    <div class="finals-stat h"><span class="finals-num" data-stat="H">0</span><span class="finals-stat-label">Honorable Mention</span></div>
+                    <div class="finals-stat"><span class="finals-num" data-stat="all">0</span><span class="finals-stat-label">Contestants</span></div>
+                </div>
+                <div class="finals-hero-actions">
+                    <a href="#medalists" class="finals-hero-btn" data-scroll="start">View Results</a>
+                    <a href="../../../index.html#finalsSection" class="finals-hero-btn">Individual lookup</a>
+                </div>
+            </div>
+        </section>
+        <section id="medalists" class="section-block finals-medalists">
+            <div class="finals-wrap finals-wrap--narrow">
+                <div class="finals-section-head">
+                    <span class="section-chip">Finals awards</span>
+                    <h2>Results by category</h2>
+                    <p>Select a category, then filter by country or search for a student or school. Ranks are within each award group in that category.</p>
+                </div>
+                <div class="finals-tabs" role="tablist" id="finalsTabs"></div>
+                <div class="finals-filters">
+                    <div class="finals-field">
+                        <label for="finalsSearch">Search name or school</label>
+                        <input id="finalsSearch" type="search" placeholder="Type to filter" autocomplete="off">
+                    </div>
+                    <div class="finals-field">
+                        <label for="finalsCountry">Country</label>
+                        <select id="finalsCountry" class="is-placeholder"></select>
+                    </div>
+                </div>
+                <p class="finals-summary" id="finalsSummary" aria-live="polite"></p>
+                <div id="finalsGroups" class="finals-groups"></div>
+                <p class="finals-footnote">
+                    Finals results compiled by Asia Maths Alliance Pte Ltd. Use the home page lookup to download certificates. Please contact us if you spot an error in a name or school.
+                </p>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Asia Math Alliance. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.querySelectorAll('.finals-hero-btn[data-scroll]').forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                var id = (link.getAttribute('href') || '').replace('#', '');
+                var target = document.getElementById(id);
+                if (!target) return;
+                event.preventDefault();
+                var mode = link.getAttribute('data-scroll');
+                var top = target.getBoundingClientRect().top + window.scrollY;
+                if (mode === 'center') {
+                    top -= Math.max(16, (window.innerHeight - target.offsetHeight) / 2);
+                } else {
+                    var header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 76;
+                    top -= header + 16;
+                }
+                window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                history.pushState(null, '', '#' + id);
+            });
+        });
+    </script>
+    <script src="../../../js/site-base.js"></script>
+    <script>
+        window.AMO_LIST_PAGE = { dataVar: 'AMO_FINALS_2025_DATA', showFinalistFeatures: false };
+    </script>
+    <script src="../../../js/data/amo-finals-2025-data.js"></script>
+    <script src="../../../js/amo-medal-list.js"></script>
+    <script src="../../../js/page-nav.js"></script>
+</body>
+</html>

@@ -154,9 +154,13 @@ document.addEventListener('DOMContentLoaded', function() {
         ]);
     }
 
+    const amoApiBase = () =>
+        (typeof window.AMO_API_BASE === "string" && window.AMO_API_BASE) ||
+        "https://competition-backend-1-zd68.onrender.com";
+
     function keepBackendAwake() {
         setInterval(() => {
-            fetch("https://competition-backend-1-zd68.onrender.com/health")
+            fetch(amoApiBase() + "/health")
             .then(res => {
                 if (res.ok) console.log("✅ Backend ping successful");
                 else console.warn("⚠️ Backend ping returned error:", res.status);
@@ -201,7 +205,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const code = PRELIM_CATEGORY[category];
         const typed = nameTokens(firstName + " " + lastName);
         if (!code || !typed.length) return null;
-        const rows = (window.FINALS_2026_DATA || []).filter(function (row) {
+        const rows = (window.AMO_PRELIMINARY_2026_DATA || window.FINALS_2026_DATA || []).filter(function (row) {
             if (row[0] !== code || row[6] !== country) return false;
             const stored = nameTokens(row[3]);
             return typed.every(function (token) { return stored.indexOf(token) !== -1; });
@@ -249,7 +253,7 @@ document.addEventListener('DOMContentLoaded', function() {
         };
         try {
             const response = await fetchWithTimeout(
-                "https://competition-backend-1-zd68.onrender.com/check-amo-result",
+                amoApiBase() + "/check-amo-result",
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },

@@ -2,12 +2,22 @@
   "redirects": [
     {
       "source": "/finals",
-      "destination": "/amo-2026",
+      "destination": "/amo/finals/2026",
       "permanent": true
     },
     {
       "source": "/finals/",
-      "destination": "/amo-2026/",
+      "destination": "/amo/finals/2026/",
+      "permanent": true
+    },
+    {
+      "source": "/amo-2026",
+      "destination": "/amo/preliminary/2026",
+      "permanent": true
+    },
+    {
+      "source": "/amo-2026/",
+      "destination": "/amo/preliminary/2026/",
       "permanent": true
     }
   ]

@@ -402,6 +402,9 @@
 .finals-group.g h3 { color: var(--finals-gold); }
 .finals-group.s h3 { color: var(--finals-silver); }
 .finals-group.b h3 { color: var(--finals-bronze); }
+.finals-group.h h3 { color: #4A6FA5; }
+.finals-group.h .finals-group-head { border-color: color-mix(in srgb, #4A6FA5 35%, var(--color-border)); }
+
 .finals-group.p h3 { color: var(--color-text-secondary); }
 
 .finals-pill {
