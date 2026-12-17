@@ -26,7 +26,7 @@
             '<option value="AMO Normal Senior">AMO Normal Senior</option><option value="AMO Open Senior">AMO Open Senior</option>' +
             "</select></div>" +
             '<div class="input-group"><label for="yearSelect">Year:</label><select id="yearSelect" required><option value="2026" selected>2026</option></select></div>' +
-            '<div class="modal-buttons"><button type="button" id="submitEmail">Submit</button><button type="button" id="closeBox">Cancel</button></div>' +
+            '<div class="modal-buttons"><button type="button" id="submitEmail">Download</button><button type="button" id="closeBox">Cancel</button></div>' +
             "</div></div>" +
             '<div id="resultBox" class="modal" style="display:none;"><div class="modal-content result-modal-content">' +
             '<span class="close-result">&times;</span><div class="result-top"><h2 id="resultHeader">Result</h2><div id="resultMessage"></div><p id="resultText"></p></div>' +

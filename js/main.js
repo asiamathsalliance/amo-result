@@ -81,9 +81,15 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     const headerMessage = document.getElementById('headerMessage');
+    function setEmailSubmitLabel() {
+        if (!submitEmail || !headerMessage) return;
+        submitEmail.textContent =
+            headerMessage.textContent === "Download Your Certificate!" ? "Download" : "Submit";
+    }
     function openLookup(round, title) {
         lookupRound = round;
         if (headerMessage) headerMessage.textContent = title;
+        setEmailSubmitLabel();
         if (emailBox) emailBox.style.display = 'flex';
     }
 
@@ -97,6 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!emailBox) return;
         lookupRound = "finals";
         if (headerMessage) headerMessage.textContent = "Download Your Certificate!";
+        setEmailSubmitLabel();
         emailBox.style.display = "flex";
         const data = prefill || {};
         const names = splitFullName(data.fullName || "");
@@ -138,6 +145,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById("countrySelect").style.color = "#999";
         const yearSelect = document.getElementById("yearSelect");
         if (yearSelect) yearSelect.value = "2026";
+        setEmailSubmitLabel();
     }
     if (closeBox) closeBox.addEventListener('click', closeEmailModal);
     const closeEmailModalBtn = document.getElementById('closeEmailModal');
@@ -145,10 +153,11 @@ document.addEventListener('DOMContentLoaded', function() {
         closeEmailModalBtn.addEventListener('click', closeEmailModal);
     }
 
-    if (downloadCert) {
+        if (downloadCert) {
         downloadCert.addEventListener('click', function() {
             lookupRound = "finals";
             if (headerMessage) headerMessage.textContent = "Download Your Certificate!";
+            setEmailSubmitLabel();
             if (emailBox) emailBox.style.display = 'flex';
         });
     }
@@ -709,14 +718,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     
     // LINK FROM RESULT MODAL TO DOWNLOAD CERTIFICATE MODAL
-    document.getElementById("openCertLink").addEventListener("click", function(event) {
-        event.preventDefault();
-        resetSpinner();
-        document.getElementById("resultBox").style.display = "none";
-        headerMessage.textContent = "Download Your Certificate!";
-        document.getElementById("emailBox").style.display = "flex";
-        loadingOverlay2.style.display = 'none';
-    });
+    const openCertLink = document.getElementById("openCertLink");
+    if (openCertLink) {
+        openCertLink.addEventListener("click", function(event) {
+            event.preventDefault();
+            resetSpinner();
+            const resultBox = document.getElementById("resultBox");
+            if (resultBox) resultBox.style.display = "none";
+            headerMessage.textContent = "Download Your Certificate!";
+            setEmailSubmitLabel();
+            document.getElementById("emailBox").style.display = "flex";
+            loadingOverlay2.style.display = 'none';
+        });
+    }
 
     /* ENQUIRY MODAL SET UP */
     document.querySelector("#enquiryModal .close-modal").onclick = function() {
