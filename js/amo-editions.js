@@ -4,7 +4,7 @@
  */
 (function (global) {
     var preliminaryYears = [2026];
-    var finalsYears = [2025, 2026];
+    var finalsYears = [2026];
 
     function listPath(round, year) {
         return "amo/" + round + "/" + year + "/";

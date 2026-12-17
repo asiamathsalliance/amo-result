@@ -33,7 +33,6 @@
             <div class="nav-dropdown">
                 <a href="../../../index.html#finalsSection" class="nav-item nav-item--link" aria-haspopup="true">AMO Finals <span class="nav-caret" aria-hidden="true"></span></a>
                 <div class="nav-submenu">
-                    <a href="../../../amo/finals/2025/" class="nav-sublink">2025</a>
                     <a href="../../../amo/finals/2026/" class="nav-sublink">2026</a>
                 </div>
             </div>
@@ -126,8 +125,16 @@
         });
     </script>
     <script src="../../../js/site-base.js"></script>
+    <script src="../../../js/amo-lookup-modals.js"></script>
+    <script src="../../../js/amo-api.js"></script>
+    <script src="../../../js/main.js"></script>
     <script>
-        window.AMO_LIST_PAGE = { dataVar: 'AMO_FINALS_2026_DATA', showFinalistFeatures: false };
+        window.AMO_LIST_PAGE = {
+            dataVar: 'AMO_FINALS_2026_DATA',
+            showFinalistFeatures: false,
+            showCertificateDownload: true,
+            listYear: 2026
+        };
     </script>
     <script src="../../../js/data/amo-finals-2026-data.js"></script>
     <script src="../../../js/amo-medal-list.js"></script>

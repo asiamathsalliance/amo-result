@@ -7,6 +7,19 @@
     var dataVar = page.dataVar || "FINALS_2026_DATA";
     var DATA = window[dataVar] || window.FINALS_2026_DATA || [];
     var showFinalist = page.showFinalistFeatures !== false;
+    var showCertDownload = !!page.showCertificateDownload;
+    var listYear = page.listYear || 2026;
+    var CODE_TO_CAT = {
+        NK: "AMO Normal Kidbee",
+        OK: "AMO Open Kidbee",
+        NS: "AMO Normal Senior",
+        OS: "AMO Open Senior",
+    };
+    var DOWNLOAD_ICON =
+        '<svg class="finals-cert-download-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' +
+        '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v10m0 0l4-4m-4 4l-4-4"/>' +
+        '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 19h14"/>' +
+        "</svg>";
     var CATS = {
         NK: { name: "Normal Kidbee", cut: [52, 41, 36] },
         OK: { name: "Open Kidbee", cut: [67, 58, 50] },
@@ -159,6 +172,21 @@
                 ? g
                       .map(function (r) {
                           var score = formatScore(r[7]);
+                          var action = showCertDownload
+                              ? '<button type="button" class="finals-cert-download" aria-label="Download certificate" data-country="' +
+                                esc(r[6]) +
+                                '" data-category="' +
+                                esc(CODE_TO_CAT[r[0]] || "") +
+                                '" data-year="' +
+                                listYear +
+                                '" data-full-name="' +
+                                esc(r[3]) +
+                                '">' +
+                                DOWNLOAD_ICON +
+                                "</button>"
+                              : '<div class="finals-score"><b>' +
+                                esc(score) +
+                                '</b><small>score</small></div>';
                           return (
                               '<div class="finals-row">' +
                               '<span class="finals-rank">#' +
@@ -175,9 +203,7 @@
                               " · " +
                               esc(r[6]) +
                               "</small></div>" +
-                              '<div class="finals-score"><b>' +
-                              esc(score) +
-                              '</b><small>score</small></div>' +
+                              action +
                               "</div>"
                           );
                       })
@@ -214,6 +240,23 @@
     }
 
     document.addEventListener("DOMContentLoaded", function () {
+        if (showCertDownload) {
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest(".finals-cert-download");
+                if (!btn) return;
+                var groupsEl = $("finalsGroups");
+                if (!groupsEl || !groupsEl.contains(btn)) return;
+                e.preventDefault();
+                if (typeof window.openAmoDownloadModal === "function") {
+                    window.openAmoDownloadModal({
+                        country: btn.getAttribute("data-country"),
+                        category: btn.getAttribute("data-category"),
+                        year: Number(btn.getAttribute("data-year")) || listYear,
+                        fullName: btn.getAttribute("data-full-name"),
+                    });
+                }
+            });
+        }
         fillAutoStats();
         if (!DATA.length) {
             var groupsEl = $("finalsGroups");

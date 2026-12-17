@@ -19,6 +19,16 @@
       "source": "/amo-2026/",
       "destination": "/amo/preliminary/2026/",
       "permanent": true
+    },
+    {
+      "source": "/amo/finals/2025",
+      "destination": "/amo/finals/2026",
+      "permanent": true
+    },
+    {
+      "source": "/amo/finals/2025/",
+      "destination": "/amo/finals/2026/",
+      "permanent": true
     }
   ]
 }

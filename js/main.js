@@ -86,6 +86,37 @@ document.addEventListener('DOMContentLoaded', function() {
         if (headerMessage) headerMessage.textContent = title;
         if (emailBox) emailBox.style.display = 'flex';
     }
+
+    function splitFullName(fullName) {
+        const parts = String(fullName || "").trim().split(/\s+/).filter(Boolean);
+        if (parts.length <= 1) return { firstName: parts[0] || "", lastName: parts[0] || "" };
+        return { firstName: parts.slice(0, -1).join(" "), lastName: parts[parts.length - 1] };
+    }
+
+    window.openAmoDownloadModal = function (prefill) {
+        if (!emailBox) return;
+        lookupRound = "finals";
+        if (headerMessage) headerMessage.textContent = "Download Your Certificate!";
+        emailBox.style.display = "flex";
+        const data = prefill || {};
+        const names = splitFullName(data.fullName || "");
+        const firstNameEl = document.getElementById("firstNameInput");
+        const lastNameEl = document.getElementById("lastNameInput");
+        if (firstNameEl && data.firstName) firstNameEl.value = data.firstName;
+        else if (firstNameEl) firstNameEl.value = names.firstName;
+        if (lastNameEl && data.lastName) lastNameEl.value = data.lastName;
+        else if (lastNameEl) lastNameEl.value = names.lastName;
+        if (countrySelect && data.country) {
+            countrySelect.value = data.country;
+            countrySelect.style.color = "#000";
+        }
+        if (categorySelect && data.category) {
+            categorySelect.value = data.category;
+            categorySelect.style.color = "#000";
+        }
+        const yearSelect = document.getElementById("yearSelect");
+        if (yearSelect && data.year) yearSelect.value = String(data.year);
+    };
     if (viewResult) {
         viewResult.addEventListener('click', function() {
             openLookup("finals", "Check Your Result!");
@@ -99,6 +130,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // CLOSE MODAL BUTTON FOR RESULT/CERTIFICATE
     function closeEmailModal() {
+        if (!emailBox) return;
         emailBox.style.display = 'none';
         document.getElementById("categorySelect").selectedIndex = 0;
         document.getElementById("categorySelect").style.color = "#999";
@@ -289,7 +321,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
     /* CHECK RESULT / DOWNLOAD CERTIFICATE SUBMIT BUTTON */
-    submitEmail.addEventListener('click', function() {
+    if (submitEmail) submitEmail.addEventListener('click', function() {
         /* VIEW RESULT */
         if(headerMessage.textContent === "Check Your Result!") {
             const firstName = capitalize(document.getElementById('firstNameInput').value.trim());
@@ -591,10 +623,13 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // CLOSE BUTTON FOR ALL ERROR MODALS
-    document.getElementById('closeError').addEventListener('click', function() {
-        document.getElementById('errorModal').style.display = 'none';
-
-    });
+    const closeErrorEl = document.getElementById('closeError');
+    if (closeErrorEl) {
+        closeErrorEl.addEventListener('click', function() {
+            const errorModal = document.getElementById('errorModal');
+            if (errorModal) errorModal.style.display = 'none';
+        });
+    }
 
     function capitalizeFullName(name) {
         if (!name) return ""; // handle empty or undefined
