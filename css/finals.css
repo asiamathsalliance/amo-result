@@ -170,11 +170,11 @@
 /* ── Finals award conditions (2026) ── */
 .finals-award-conditions {
     display: block;
-    background: var(--color-primary);
-    color: var(--color-text-inverse);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
     padding-top: clamp(56px, 8vw, 88px);
     padding-bottom: clamp(56px, 8vw, 88px);
-    border-top: var(--section-divider) solid color-mix(in srgb, var(--color-secondary) 55%, transparent);
+    border-top: var(--section-divider) solid var(--color-secondary);
 }
 
 .finals-award-grid {
@@ -188,17 +188,17 @@
     display: flex;
     flex-direction: column;
     min-height: 100%;
-    border: 2px solid color-mix(in srgb, var(--color-secondary) 85%, #fff 15%);
+    border: 2px solid color-mix(in srgb, var(--color-secondary) 70%, var(--color-border));
     border-radius: 14px;
     overflow: hidden;
-    background: color-mix(in srgb, var(--color-primary) 88%, #1a1040 12%);
-    box-shadow: 0 18px 48px color-mix(in srgb, #000 28%, transparent);
+    background: var(--color-surface);
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--color-primary) 8%, transparent);
 }
 
 .finals-award-card-head {
     padding: clamp(22px, 3vw, 28px) clamp(24px, 3.2vw, 32px);
-    border-bottom: 1px solid color-mix(in srgb, var(--color-secondary) 35%, transparent);
-    background: color-mix(in srgb, var(--color-primary) 70%, #0d1b3e 30%);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg);
 }
 
 .finals-award-kicker {
@@ -208,7 +208,7 @@
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: color-mix(in srgb, var(--color-secondary) 90%, var(--color-text-inverse));
+    color: var(--color-secondary);
 }
 
 .finals-award-card-head h2 {
@@ -217,7 +217,7 @@
     font-size: clamp(1.25rem, 2.2vw, 1.65rem);
     font-weight: 600;
     line-height: 1.2;
-    color: var(--color-text-inverse);
+    color: var(--color-primary);
     text-transform: uppercase;
     letter-spacing: 0.04em;
 }
@@ -231,7 +231,7 @@
     margin: 0 0 22px;
     font-size: clamp(0.92rem, 1.35vw, 1.02rem);
     line-height: 1.65;
-    color: color-mix(in srgb, var(--color-text-inverse) 88%, transparent);
+    color: var(--color-text-secondary);
 }
 
 .finals-award-rules {
@@ -250,11 +250,11 @@
     align-items: start;
     font-size: clamp(0.88rem, 1.3vw, 0.98rem);
     line-height: 1.55;
-    color: color-mix(in srgb, var(--color-text-inverse) 86%, transparent);
+    color: var(--color-text-secondary);
 }
 
 .finals-award-rule strong {
-    color: var(--color-text-inverse);
+    color: var(--color-primary);
     font-weight: 600;
 }
 
@@ -309,14 +309,14 @@
 .finals-award-table tbody th,
 .finals-award-table tbody td {
     padding: 14px 16px;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-text-inverse) 12%, transparent);
-    color: color-mix(in srgb, var(--color-text-inverse) 90%, transparent);
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
 }
 
 .finals-award-table tbody th {
     text-align: left;
     font-weight: 500;
-    color: var(--color-text-inverse);
+    color: var(--color-primary);
 }
 
 .finals-award-table tbody td {
@@ -333,7 +333,7 @@
     text-align: center;
     font-size: clamp(0.84rem, 1.2vw, 0.92rem);
     line-height: 1.55;
-    color: color-mix(in srgb, var(--color-text-inverse) 78%, transparent);
+    color: var(--color-text-secondary);
 }
 
 @media (max-width: 900px) {

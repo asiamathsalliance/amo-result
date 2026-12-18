@@ -6,7 +6,8 @@ Each `amo-*-YYYY-data.js` file powers a static medal-list page under `amo/{round
 |------|------|--------|
 | `amo-preliminary-2026-data.js` | `/amo/preliminary/2026/` | `js/finals-2026-data.js` (248 rows) |
 | `amo-finals-2025-data.js` | `/amo/finals/2025/` | Backend `data/amo-finals.json` |
-| `amo-finals-2026-data.js` | `/amo/finals/2026/` | Backend `data/amo-finals.json` |
+| `amo-finals-2026-data.js` | (lookup export) | Backend `data/amo-finals.json` (all rows) |
+| `amo-finals-2026-winners-data.js` | `/amo/finals/2026/` | `data/amo-finals-2026-winners.json` (public winner list) |
 
 ## Regenerate Finals lists from the backend
 

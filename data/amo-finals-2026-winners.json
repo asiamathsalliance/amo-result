@@ -1,0 +1,78 @@
+{
+  "year": 2026,
+  "excludeFromPublicList": [
+    { "fullName": "Ujin Oyuntugs", "country": "Mongolia", "category": "AMO Normal Kidbee" },
+    { "fullName": "Giikhnaran Nasanbat", "country": "Mongolia", "category": "AMO Normal Kidbee" },
+    { "fullName": "Garid Bat-Erdene", "country": "Mongolia", "category": "AMO Normal Senior" }
+  ],
+  "note": "Public Finals winner list only (no Participation). Names match the official Final Winner List; excluded students received certificates in person in Japan.",
+  "winners": [
+    { "category": "NK", "medal": "G", "fullName": "Aoi Matsuo", "country": "Japan" },
+    { "category": "NK", "medal": "G", "fullName": "Charlotte Wei Zhi Ruo", "country": "Singapore" },
+    { "category": "NK", "medal": "G", "fullName": "Eliana Mireya Claire Igasan", "country": "Philippines" },
+    { "category": "NK", "medal": "G", "fullName": "Nayyara Zhafira Qisya", "country": "Indonesia" },
+
+    { "category": "NK", "medal": "S", "fullName": "Cherlin Pan", "country": "Thailand" },
+    { "category": "NK", "medal": "S", "fullName": "Hidehiro Kokoti", "country": "Japan" },
+    { "category": "NK", "medal": "S", "fullName": "Jeremy Voo Kai Fu", "country": "Singapore" },
+    { "category": "NK", "medal": "S", "fullName": "Kim Hysung", "country": "Cambodia" },
+    { "category": "NK", "medal": "S", "fullName": "Sotaro Nagashima", "country": "Japan" },
+    { "category": "NK", "medal": "S", "fullName": "Tachinori Ka", "country": "Japan" },
+
+    { "category": "NK", "medal": "B", "fullName": "Haruto Sugito", "country": "Japan" },
+    { "category": "NK", "medal": "B", "fullName": "Keita Yokoi", "country": "Japan" },
+    { "category": "NK", "medal": "B", "fullName": "Michiru Hirose", "country": "Japan" },
+    { "category": "NK", "medal": "B", "fullName": "Phatradham Kaewwong", "country": "Thailand" },
+    { "category": "NK", "medal": "B", "fullName": "Reiji Kannazuki", "country": "Japan" },
+    { "category": "NK", "medal": "B", "fullName": "Xantal Lougie Rae B. Edquiba", "country": "Philippines" },
+
+    { "category": "OK", "medal": "G", "fullName": "Adrian Jeric Ang", "country": "Philippines" },
+    { "category": "OK", "medal": "G", "fullName": "Kawin Jhongputthanasombut", "country": "Thailand" },
+
+    { "category": "OK", "medal": "S", "fullName": "Cyrus Carl C. Manarang", "country": "Philippines" },
+    { "category": "OK", "medal": "S", "fullName": "Pannaphat Lorwongtrakool", "country": "Thailand" },
+    { "category": "OK", "medal": "S", "fullName": "Ramida Kampeerangkul", "country": "Thailand" },
+    { "category": "OK", "medal": "S", "fullName": "Wallis Sywarungsymun", "country": "Thailand" },
+
+    { "category": "OK", "medal": "B", "fullName": "Cyris Chad C. Manarang", "country": "Philippines" },
+    { "category": "OK", "medal": "B", "fullName": "Nitis Srirungsakul", "country": "Thailand" },
+    { "category": "OK", "medal": "B", "fullName": "Pheerawit Ngurnsuthichaiyaphorn", "country": "Thailand" },
+
+    { "category": "OK", "medal": "H", "fullName": "Edison Jeremy Li", "country": "Australia" },
+    { "category": "OK", "medal": "H", "fullName": "Heng Ratanakoudom", "country": "Cambodia" },
+    { "category": "OK", "medal": "H", "fullName": "Isaac Buddy Solomon", "country": "Thailand" },
+    { "category": "OK", "medal": "H", "fullName": "Jibin Huang", "country": "Thailand" },
+    { "category": "OK", "medal": "H", "fullName": "Kenzie Marcopolo Sitindaon", "country": "Indonesia" },
+    { "category": "OK", "medal": "H", "fullName": "Ploy Jaruwangsanti", "country": "Thailand" },
+    { "category": "OK", "medal": "H", "fullName": "Sea Anukolkarn", "country": "Thailand" },
+    { "category": "OK", "medal": "H", "fullName": "Sira Sookasem", "country": "Thailand" },
+    { "category": "OK", "medal": "H", "fullName": "Wachirawit Tantipratchayaporn", "country": "Thailand" },
+
+    { "category": "NS", "medal": "G", "fullName": "Carl Junri Sanchez", "country": "Philippines" },
+    { "category": "NS", "medal": "G", "fullName": "Jhunuel D. Araja", "country": "Philippines" },
+    { "category": "NS", "medal": "G", "fullName": "Sophia Emmanuelle D. Morillo", "country": "Philippines" },
+
+    { "category": "NS", "medal": "S", "fullName": "Calvin Lucas Celadiña", "country": "Philippines" },
+    { "category": "NS", "medal": "S", "fullName": "Haruhi Uchida", "country": "Japan" },
+    { "category": "NS", "medal": "S", "fullName": "Jacqueline Marie S. Guevara", "country": "Philippines" },
+    { "category": "NS", "medal": "S", "fullName": "Kian Daniel Chua", "country": "Philippines" },
+    { "category": "NS", "medal": "S", "fullName": "Pannapat Towattanakij", "country": "Thailand" },
+
+    { "category": "NS", "medal": "B", "fullName": "Kaoru Kan", "country": "Japan" },
+    { "category": "NS", "medal": "B", "fullName": "Napat Larprattanakul", "country": "Thailand" },
+    { "category": "NS", "medal": "B", "fullName": "Ryoma Uchimura", "country": "Japan" },
+    { "category": "NS", "medal": "B", "fullName": "Saori Ito", "country": "Japan" },
+    { "category": "NS", "medal": "B", "fullName": "Wira Arunruangsiriloet", "country": "Thailand" },
+
+    { "category": "NS", "medal": "H", "fullName": "Kayden Yanek Briskin", "country": "Australia" },
+    { "category": "NS", "medal": "H", "fullName": "PINTHEERA PHOTINUMSAENG", "country": "Thailand" },
+
+    { "category": "OS", "medal": "G", "fullName": "Andrea B. Litan", "country": "Philippines" },
+    { "category": "OS", "medal": "G", "fullName": "Helen Yutong Li", "country": "Australia" },
+
+    { "category": "OS", "medal": "S", "fullName": "Martin Lorenzo T. Ong", "country": "Philippines" },
+    { "category": "OS", "medal": "S", "fullName": "Theerawat Chantarotai", "country": "Thailand" },
+
+    { "category": "OS", "medal": "B", "fullName": "Natuch Pariyakanoke", "country": "Thailand" }
+  ]
+}

@@ -165,6 +165,23 @@ window.FINALS_2026_DATA = window.AMO_PRELIMINARY_2026_DATA;
   console.log("Wrote", path.relative(REPO, compat));
 }
 
+const winnersSource = path.join(REPO, "data/amo-finals-2026-winners.json");
+if (fs.existsSync(winnersSource)) {
+  const { winners } = JSON.parse(fs.readFileSync(winnersSource, "utf8"));
+  const buckets = {};
+  const rows = winners.map((w) => {
+    const key = `${w.category}|${w.medal}`;
+    buckets[key] = (buckets[key] || 0) + 1;
+    return [w.category, w.medal, buckets[key], w.fullName, "", "", w.country, "", 0];
+  });
+  writeDataJs(
+    path.join(dataDir, "amo-finals-2026-winners-data.js"),
+    "AMO_FINALS_2026_WINNERS_DATA",
+    "AMO Finals 2026 — public Final Winner List (data/amo-finals-2026-winners.json)",
+    rows
+  );
+}
+
 const prelimBackend = path.join(BACKEND, "data/amo-preliminary.json");
 const prelimBackendRows = JSON.parse(fs.readFileSync(prelimBackend, "utf8"));
 console.log(
